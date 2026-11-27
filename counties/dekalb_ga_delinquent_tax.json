@@ -1,0 +1,28 @@
+{
+  "county_id": "dekalb_ga",
+  "county_name": "DeKalb County",
+  "state": "GA",
+  "record_type": "tax_delinquent",
+  "source": {
+    "kind": "arcgis_table",
+    "description": "Official DeKalb County GIS open REST service (public, no login, no captcha)",
+    "url": "https://dcgis.dekalbcountyga.gov/hosted/rest/services/Hosted/DelinquentTax/FeatureServer/0",
+    "page_size": 1000,
+    "order_by": "esri_oid",
+    "min_delay_seconds": 1.0
+  },
+  "fields": {
+    "parcel_number": "parid",
+    "case_status": "casestat",
+    "sale_date": "saledate",
+    "tax_year": "taxyr",
+    "zip": "zip1",
+    "exemption_code": "excode"
+  },
+  "required_fields": ["parid", "taxyr"],
+  "key_fields": ["parcel_number", "tax_year"],
+  "alerts": {
+    "min_expected_records": 1,
+    "max_drop_ratio": 0.5
+  }
+}
